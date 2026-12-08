@@ -1,0 +1,5 @@
+﻿Ажил,Баримт / шалгалт,Юу хийсэн,Төлөв
+US-6.1 · docstring,manual_docstring.py,"PetService-ийн нийтийн методуудад оролт, буцаах төрөл, алдаа, ажиллах жишээ бичсэн. Дотоод туслах функцүүдийг лавлахаас хассан.",Код ба тест бэлэн
+US-6.2 · CI/CD,"docs/source/conf.py, .gitlab-ci.yml","Autodoc, Napoleon, Sphinx-ийн анхааруулгыг алдаа гэж үзэх build болон Pages-ийн тохиргоо бэлтгэсэн.",Remote build шалгаагүй
+US-6.3 · AI аудит,"audit/manual_vs_ai.diff, bhatti_audit_table.md","AI-ийн эх нооргийг API гэрээ, бодит кодтой тулгаж гурван зөрүүг зассан.",Аудит хийсэн
+US-6.4 · техникийн өр,technical_debt.md,TODO/FIXME-г бодит issue дугаартай холбох шилжилтийн хүснэгт бэлтгэсэн.,Issue үүсгээгүй
