@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 4 · arc42, C4, ADR · Хийсэн ажил · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><b>ICSI438</b><span class="sep">/</span>Программ хангамжийн баримт бичиг</a><span class="sp"></span><span class="who-h">С.Мөнх-Оргил · 23B1NUM0124</span></header>
+<div class="wrap"><nav class="side"><a class="t-item" href="../../index.html"><span>Нүүр</span></a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../w1/index.html"><span class="num">W1</span><span>Баримтжуулгын төрөл ба Persona</span></a><a class="t-item" href="../w2/index.html"><span class="num">W2</span><span>SRS загвар ба Traceability</span></a><a class="t-item" href="../w3/index.html"><span class="num">W3</span><span>SRS: Corg.ly API</span></a><a class="t-item on" href="index.html"><span class="num">W4</span><span>arc42, C4, ADR</span></a><a class="t-item" href="../w5/index.html"><span class="num">W5</span><span>OpenAPI ба кодын жишээ</span></a><a class="t-item" href="../w6/index.html"><span class="num">W6</span><span>GitLab ба кодын баримтжуулалт</span></a><a class="t-item" href="../w7/index.html"><span class="num">W7</span><span>Заавар, лавлах, microcopy</span></a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="num">W9</span><span>Mini-Sprint: ADR, DoD, Retro</span></a><a class="t-item" href="../../team/w10/index.html"><span class="num">W10</span><span>M8 диаграмын багц</span></a><a class="t-item" href="../../team/w11/index.html"><span class="num">W11</span><span>AI туршилт</span></a><a class="t-item" href="../../team/w12/index.html"><span class="num">W12</span><span>M9 Docs-as-Code</span></a><a class="t-item" href="../../team/w13/index.html"><span class="num">W13</span><span>RAG аудит ба арчилгаа</span></a><a class="t-item" href="../../team/w14/index.html"><span class="num">W14</span><span>Хоёр хэл (EN/MN), толь v1</span></a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span>Төслүүд</span></a><div class="t-sec hand">Эх материал</div><a class="t-item" href="../../handouts/index.html"><span>Багшийн даалгаврын бичгүүд</span></a></nav><main><div class="crumbs"><a href="../../index.html">Нүүр</a> <span class="cs">›</span> <a href="index.html">Week 4 · arc42, C4, ADR</a></div><h1 class="ptitle"><span class="tag lab">Лаб</span>Week 4 · arc42, C4, ADR</h1><div class="tabs"><a class="" href="index.html">Даалгавар</a><a class="on" href="work.html">Хийсэн ажил</a></div><div class="box"><table class="list"><tr><td><a href="files/W04-REPORT.md" download><span class="ft ft-md">MD</span>W04-REPORT.md</a></td><td class="muted">товч тайлан</td></tr><tr><td><a href="files/W04-EVIDENCE.csv" download><span class="ft ft-file">CSV</span>W04-EVIDENCE.csv</a></td><td class="muted">нотолгооны хүснэгт</td></tr></table></div><div class="box"><div class="box-b markdown-body"><h2 id="товч-дүгнэлт">Товч дүгнэлт</h2>
+<p>W2–W3-ийн лабораторийн төхөөрөмжийн системийг архитектурын түвшинд
+тайлбарласан. Гурван хэрэгслийг ашигласан:</p>
+<ul>
+<li><strong>arc42:</strong> системийн зорилго</li>
+<li><strong>C4 (Context, Container):</strong> хэн системийг ашигладаг,
+систем ямар хэсгүүдээс тогтдог</li>
+<li><strong>ADR:</strong> нэг чухал шийдвэр (давхар бүртгэлээс
+сэргийлэх) ба түүний үр дагавар</li>
+</ul>
+<p>Тэмдэглэл: энэ хуудасны агуулгыг багшийн удирдамжийн дагуу
+танилцуулгын жишээ болгон боловсруулсан. Өмнө хүлээлгэн өгсөн ажлын
+төлөв тодорхойгүй.</p>
+<h2 id="даалгаврын-шаардлага-ба-гүйцэтгэл">Даалгаврын шаардлага ба
+гүйцэтгэл</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Шаардлага (handout)</th>
+<th>Юу хийсэн</th>
+<th>Төлөв</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>arc42 · Бүлэг 1 (зорилго)</td>
+<td>Хоёр зорилго: төхөөрөмжийн байршлыг олох, давхар бүртгэлээс
+сэргийлэх</td>
+<td>Танилцуулгын жишээ</td>
+</tr>
+<tr class="even">
+<td>US-4.1 · arc42 Бүлэг 3, Context</td>
+<td>Ажилтан, багш/оюутан, администратор гэсэн гурван гадаад
+оролцогч</td>
+<td>Танилцуулгын жишээ</td>
+</tr>
+<tr class="odd">
+<td>US-4.2 · C4 Container</td>
+<td>Веб интерфейс → API → бүртгэлийн сан</td>
+<td>Танилцуулгын жишээ</td>
+</tr>
+<tr class="even">
+<td>US-4.3 · MADR хэлбэрийн 3 ADR</td>
+<td>1 ADR: төхөөрөмжийн кодыг давтагдашгүй болгох</td>
+<td>Санал болгосон шийдвэр</td>
+</tr>
+<tr class="odd">
+<td>US-4.4 · Building Block ба SRS холбоо</td>
+<td>FR-01, FR-02-той холбосон</td>
+<td>Хэсэгчлэн</td>
+</tr>
+</tbody>
+</table>
+<h2 id="дэлгэрэнгүй">Дэлгэрэнгүй</h2>
+<h3 id="хоёр-түвшний-зураг">Хоёр түвшний зураг</h3>
+<p><strong>Context түвшин</strong> нь системийг гаднаас нь харуулна:</p>
+<ul>
+<li><strong>Ажилтан</strong> төхөөрөмж бүртгэж, олгоно</li>
+<li><strong>Багш, оюутан</strong> бэлэн төхөөрөмж хайна</li>
+<li><strong>Администратор</strong> эрх удирдана</li>
+</ul>
+<p><strong>Container түвшин</strong> нь нэг хайлт (FR-02) аль хэсгүүдээр
+дамжихыг харуулна:</p>
+<ol type="1">
+<li>Оюутан веб интерфейст төхөөрөмжийн код оруулна</li>
+<li>Веб интерфейс хүсэлтийг API-д дамжуулна</li>
+<li>API бүртгэлийн сангаас байршил, төлөвийг уншиж буцаана</li>
+</ol>
+<h3 id="adr-давхар-бүртгэлээс-сэргийлэх">ADR: давхар бүртгэлээс
+сэргийлэх</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Хэсэг</th>
+<th>Агуулга</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Нөхцөл</td>
+<td>Хоёр ажилтан ижил кодтой төхөөрөмжийг зэрэг бүртгэж болзошгүй</td>
+</tr>
+<tr class="even">
+<td>Шийдвэр</td>
+<td>Төхөөрөмжийн кодод өгөгдлийн сангийн давтагдашгүй (UNIQUE)
+хязгаарлалт тавих</td>
+</tr>
+<tr class="odd">
+<td>Үр дагавар (+)</td>
+<td>Зэрэг ирсэн хоёр хүсэлтээс зөвхөн нэг нь хадгалагдана</td>
+</tr>
+<tr class="even">
+<td>Үр дагавар (−)</td>
+<td>Давхардлын алдааг ажилтанд ойлгомжтой харуулах ажил нэмэгдэнэ</td>
+</tr>
+<tr class="odd">
+<td>Хүлээн авах жишээ</td>
+<td>Ижил кодтой хоёр хүсэлтийн дараа нэг л бүртгэл үлдэнэ. Энэ нь
+танилцуулгын шалгуур, тестийн үр дүн биш</td>
+</tr>
+</tbody>
+</table>
+<p>Яагаад програмын кодоор биш өгөгдлийн сан дээр шалгадаг вэ? Програм
+«код байгаа эсэх»-ийг шалгаад дараа нь хадгалах хооронд өөр хүсэлт орж
+ирж болдог. Өгөгдлийн сангийн хязгаарлалт энэ завсрыг бүрэн хаана.</p>
+<h2 id="жишээ-ба-үр-дүн">Жишээ ба үр дүн</h2>
+<p>ADR нь FR-01 (бүртгэл)-тэй нийцэж, төхөөрөмжийн кодыг давтагдашгүй
+болгоно. Ингэснээр зэрэг бүртгэсэн ч давхардал үүсэхгүй. Харин
+давхардлын алдааг интерфейс дээр тайлбарлах хэрэгтэй.</p>
+<h2 id="ойлголтууд">Ойлголтууд</h2>
+<ul>
+<li><strong>arc42:</strong> архитектурын баримтын 12 бүлэгтэй
+загвар.</li>
+<li><strong>C4:</strong> архитектурыг Context → Container → Component →
+Code гэсэн 4 түвшинд томруулж харуулдаг арга.</li>
+<li><strong>ADR (Architecture Decision Record):</strong> нэг шийдвэрийн
+нөхцөл, сонголт, үр дагаврыг богино бүртгэдэг баримт.</li>
+</ul>
+<h2 id="үлдсэн-ажил">Үлдсэн ажил</h2>
+<ul>
+<li>Handout 3 ADR шаарддаг (tech stack, persistence, interface).
+Одоогоор 1 ADR бий</li>
+<li>C4 зураг Mermaid / PlantUML кодоор репод хадгалагдсан эсэхийг шалгах
+(DoD-ийн шаардлага)</li>
+<li>Building Block бүрт SRS-ийн шаардлагын ID-г бүрэн холбох</li>
+</ul>
+<h2 id="багшид-тайлбарлахдаа">Багшид тайлбарлахдаа</h2>
+<blockquote>
+<p>Context зураг хэн системийг юунд ашиглахыг харуулна. Container зураг
+нэг хайлт аль хэсгүүдээр дамжихыг харуулна. Харин яагаад кодын
+давхардлыг өгөгдлийн сан дээр хориглосныг ADR-д бичиж үлдээсэн.</p>
+</blockquote>
+</div></div><nav class="pnav"><a class="pn prev" href="../w3/index.html"><small>← Өмнөх</small>Week 3 · SRS: Corg.ly API</a><a class="pn next" href="../w5/index.html"><small>Дараах →</small>Week 5 · OpenAPI ба кодын жишээ</a></nav></main></div></body></html>

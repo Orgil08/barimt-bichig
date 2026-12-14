@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 7 · Заавар, лавлах, microcopy · Хийсэн ажил · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><b>ICSI438</b><span class="sep">/</span>Программ хангамжийн баримт бичиг</a><span class="sp"></span><span class="who-h">С.Мөнх-Оргил · 23B1NUM0124</span></header>
+<div class="wrap"><nav class="side"><a class="t-item" href="../../index.html"><span>Нүүр</span></a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../w1/index.html"><span class="num">W1</span><span>Баримтжуулгын төрөл ба Persona</span></a><a class="t-item" href="../w2/index.html"><span class="num">W2</span><span>SRS загвар ба Traceability</span></a><a class="t-item" href="../w3/index.html"><span class="num">W3</span><span>SRS: Corg.ly API</span></a><a class="t-item" href="../w4/index.html"><span class="num">W4</span><span>arc42, C4, ADR</span></a><a class="t-item" href="../w5/index.html"><span class="num">W5</span><span>OpenAPI ба кодын жишээ</span></a><a class="t-item" href="../w6/index.html"><span class="num">W6</span><span>GitLab ба кодын баримтжуулалт</span></a><a class="t-item on" href="index.html"><span class="num">W7</span><span>Заавар, лавлах, microcopy</span></a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="num">W9</span><span>Mini-Sprint: ADR, DoD, Retro</span></a><a class="t-item" href="../../team/w10/index.html"><span class="num">W10</span><span>M8 диаграмын багц</span></a><a class="t-item" href="../../team/w11/index.html"><span class="num">W11</span><span>AI туршилт</span></a><a class="t-item" href="../../team/w12/index.html"><span class="num">W12</span><span>M9 Docs-as-Code</span></a><a class="t-item" href="../../team/w13/index.html"><span class="num">W13</span><span>RAG аудит ба арчилгаа</span></a><a class="t-item" href="../../team/w14/index.html"><span class="num">W14</span><span>Хоёр хэл (EN/MN), толь v1</span></a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span>Төслүүд</span></a><div class="t-sec hand">Эх материал</div><a class="t-item" href="../../handouts/index.html"><span>Багшийн даалгаврын бичгүүд</span></a></nav><main><div class="crumbs"><a href="../../index.html">Нүүр</a> <span class="cs">›</span> <a href="index.html">Week 7 · Заавар, лавлах, microcopy</a></div><h1 class="ptitle"><span class="tag lab">Лаб</span>Week 7 · Заавар, лавлах, microcopy</h1><div class="tabs"><a class="" href="index.html">Даалгавар</a><a class="on" href="work.html">Хийсэн ажил</a></div><div class="box"><table class="list"><tr><td><a href="files/W07_Munkh-Orgil.pdf" download><span class="ft ft-pdf">PDF</span>W07_Munkh-Orgil.pdf</a></td><td class="muted">лабын тайлан (бүтэн)</td></tr><tr><td><a href="files/W07-REPORT.md" download><span class="ft ft-md">MD</span>W07-REPORT.md</a></td><td class="muted">товч тайлан</td></tr><tr><td><a href="files/W07-EVIDENCE.csv" download><span class="ft ft-file">CSV</span>W07-EVIDENCE.csv</a></td><td class="muted">нотолгооны хүснэгт</td></tr></table></div><div class="box"><div class="box-b markdown-body"><h2 id="товч-дүгнэлт">Товч дүгнэлт</h2>
+<p>W5–W6-ийн Corg.ly Pet Care API-д зориулж <strong>хэрэглэгчийн
+баримтыг Diátaxis бүтцээр</strong> гаргасан:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Төрөл</th>
+<th>Уншигчийн зорилго</th>
+<th>Файл</th>
+<th>Агуулга</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tutorial</td>
+<td>Алхам алхмаар сурах</td>
+<td><code>tutorials/getting-started.md</code></td>
+<td>8 алхамтай «Get started with Corg.ly»</td>
+</tr>
+<tr class="even">
+<td>How-to</td>
+<td>Тодорхой ажил хийх</td>
+<td><code>how-to/</code></td>
+<td>Slack холбох, зураг upload, activity хайх</td>
+</tr>
+<tr class="odd">
+<td>Reference</td>
+<td>Утга, талбар харах</td>
+<td><code>reference/api.md</code></td>
+<td>5 endpoint, header, алдааны код</td>
+</tr>
+<tr class="even">
+<td>UX audit</td>
+<td>UI текст сайжруулах</td>
+<td><code>ux/microcopy-audit.md</code></td>
+<td>3 touchpoint, өмнө/дараа</td>
+</tr>
+</tbody>
+</table>
+<h2 id="даалгаврын-шаардлага-ба-гүйцэтгэл">Даалгаврын шаардлага ба
+гүйцэтгэл</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Шаардлага (handout)</th>
+<th>Юу хийсэн</th>
+<th>Төлөв</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>US-7.1 · ≤10 алхам, хуулж ажиллуулах команд, урьдчилсан нөхцөл,
+давтагдах үр дүн</td>
+<td>8 алхам, PowerShell команд, хүлээгдэх үр дүн</td>
+<td>Бэлэн</td>
+</tr>
+<tr class="even">
+<td>US-7.2 · 3 How-to, нөхцөлөөр эхэлж шалгалтаар дуусна</td>
+<td>«Хэзээ ашиглах вэ» → алхам → баталгаажуулалт ба алдааны хүснэгт</td>
+<td>Бэлэн</td>
+</tr>
+<tr class="odd">
+<td>US-7.3 · API лавлах: signature, параметр, буцаах утга, алдаа, How-to
+холбоос</td>
+<td>5 endpoint, талбар бүрийн төрөл/шаардлагатай эсэх,
+cross-reference</td>
+<td>Бэлэн</td>
+</tr>
+<tr class="even">
+<td>US-7.4 · 3 microcopy, өмнө/дараа, үгийн тоо</td>
+<td>−45%, −22.2%, −50%</td>
+<td>Бэлэн</td>
+</tr>
+<tr class="odd">
+<td>Сайт дээр нийтлэх, хайлт</td>
+<td>MkDocs + GitLab Pages тохиргоо</td>
+<td>Live нийтлэл баталгаажаагүй</td>
+</tr>
+</tbody>
+</table>
+<h2 id="дэлгэрэнгүй">Дэлгэрэнгүй</h2>
+<h3 id="1-tutorial-8-алхам">1. Tutorial: 8 алхам</h3>
+<p>Зорилго нь шинэ хөгжүүлэгч нэг activity query илгээж, хариуны үндсэн
+талбаруудыг танихад хүргэх. Гол алхмууд:</p>
+<ol type="1">
+<li>Terminal нээх. Windows дээр <code>curl</code> alias-аас зайлсхийж
+<code>curl.exe</code> ашиглах</li>
+<li>Base URL тохируулах</li>
+<li>Token-ийг <strong>орчны хувьсагчид</strong> хадгалах, кодонд commit
+хийхгүй</li>
+<li>Pet ID ба UTC ISO 8601 огнооны интервал сонгох (<code>to</code> &gt;
+<code>from</code>)</li>
+<li><code>POST /pets/activity-query</code> руу хүсэлт илгээх</li>
+<li>Хариуны <code>pet_id</code>, <code>events</code> талбарыг
+шалгах</li>
+<li>Алдаа бол статус код: 400 хүсэлт буруу, 401 token, 500 сервер</li>
+<li>Request ID, статус, үр дүнгээ тэмдэглэх. Token-ийг тэмдэглэлд
+хадгалахгүй</li>
+</ol>
+<h3 id="2-how-to-slack-холбох">2. How-to: Slack холбох</h3>
+<p>Энэ зааварт архитектурын чухал ялгааг тодорхой бичсэн: Corg.ly
+webhook нь callback URL хүлээн авдаг, харин Slack Incoming Webhook нь
+өөр payload шаарддаг. Тиймээс URL солиход болохгүй, хооронд нь
+<strong>HTTPS adapter</strong> (<code>slack_bridge.py</code>, Flask)
+хэрэгтэй. Adapter нь <code>X-Bridge-Token</code>-ийг
+<code>hmac.compare_digest</code>-ээр шалгаж, event-ийн summary-г Slack
+мессеж болгоно.</p>
+<p><strong>Аюулгүй байдлын тэмдэглэл:</strong> W5-ийн гэрээнд webhook
+signature тодорхойлогдоогүй. Иймд header шалгалт зөвхөн илгээгч тэр
+header-ийг бодитоор дамжуулдаг үед ажиллана гэж шударгаар бичсэн.</p>
+<h3 id="3-how-to-activity-хайх-алдааны-хүснэгт">3. How-to: activity
+хайх, алдааны хүснэгт</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Үр дүн</th>
+<th>Утга</th>
+<th>Юу шалгах вэ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>200</td>
+<td><code>pet_id</code> + <code>events</code></td>
+<td>Ирсэн event-үүд</td>
+</tr>
+<tr class="even">
+<td>400</td>
+<td>Оролт буруу</td>
+<td>Огнооны формат, <code>to &gt; from</code></td>
+</tr>
+<tr class="odd">
+<td>401</td>
+<td>Token дутуу/хүчингүй</td>
+<td>Authorization header</td>
+</tr>
+<tr class="even">
+<td>500</td>
+<td>Серверийн алдаа</td>
+<td>X-Request-ID-г тэмдэглээд maintainer-д мэдэгдэх</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Анхаарах:</strong> 200 хариуд хоосон <code>events</code> ирэх
+нь алдаа биш, таарах event олдоогүй гэсэн үг.</p>
+<h3 id="4-api-лавлах">4. API лавлах</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Method / path</th>
+<th>Амжилт</th>
+<th>Шаардлагатай оролт</th>
+<th>Холбогдох How-to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST /pets/register</code></td>
+<td>201</td>
+<td>pet_name, breed, owner_email</td>
+<td>Профайл бүртгэл</td>
+</tr>
+<tr class="even">
+<td><code>POST /pets/upload-photo</code></td>
+<td>200</td>
+<td>pet_id, photo file</td>
+<td>Upload photo</td>
+</tr>
+<tr class="odd">
+<td><code>POST /audio/translate-bark</code></td>
+<td>200</td>
+<td>pet_id, audio_path, language</td>
+<td>Bark translation</td>
+</tr>
+<tr class="even">
+<td><code>POST /webhooks/subscribe</code></td>
+<td>201</td>
+<td>callback_url, event_types</td>
+<td>Slack integration</td>
+</tr>
+<tr class="odd">
+<td><code>POST /pets/activity-query</code></td>
+<td>200</td>
+<td>pet_id, from, to (event_type заавал биш)</td>
+<td>Activity query</td>
+</tr>
+</tbody>
+</table>
+<p>Лавлах нь заавар, хичээлийн өгүүлэмжийг <strong>давтахгүй</strong>.
+Зөвхөн хайхад зориулагдсан.</p>
+<h3 id="5-microcopy">5. Microcopy</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Touchpoint</th>
+<th>Өмнө</th>
+<th>Дараа</th>
+<th>Үг</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Алдаа</td>
+<td>«An error occurred while attempting to process your request…»</td>
+<td>«Pet ID is missing. Enter a Pet ID and try again.»</td>
+<td>20 → 11 (−45%)</td>
+</tr>
+<tr class="even">
+<td>Хоосон төлөв</td>
+<td>«There are currently no activity records available…»</td>
+<td>«No activity found for this pet and date range. Try a wider date
+range.»</td>
+<td>18 → 14 (−22.2%)</td>
+</tr>
+<tr class="odd">
+<td>Эхлэх зөвлөмж</td>
+<td>«In order to continue using the API functionality…»</td>
+<td>«Add your bearer token to the Authorization header, then send the
+request.»</td>
+<td>24 → 12 (−50%)</td>
+</tr>
+</tbody>
+</table>
+<p>Chinchilla-ийн гурван шалгуурыг бүгд хангасан: ачаалал багасгах,
+богино байх, хэрэглэгчид шууд үйлдэл санал болгох.</p>
+<h2 id="ойлголтууд">Ойлголтууд</h2>
+<ul>
+<li><strong>Diátaxis:</strong> баримтыг Tutorial, How-to, Reference,
+Explanation гэсэн 4 төрөлд хуваадаг арга.</li>
+<li><strong>Microcopy:</strong> алдааны мессеж, хоосон хуудас, товчны
+бичвэр зэрэг UI-ийн богино текст.</li>
+<li><strong>Adapter:</strong> хоёр өөр форматтай системийг холбох жижиг
+үйлчилгээ.</li>
+</ul>
+<h2 id="шударга-тэмдэглэл-ба-үлдсэн-ажил">Шударга тэмдэглэл ба үлдсэн
+ажил</h2>
+<ul>
+<li>Repository-д нэвтрэх эрх байгаагүй тул live URL, амжилттай pipeline
+гэж зохиож бичээгүй</li>
+<li>MkDocs сайтыг Pages дээр нийтэлж, хайлт ажиллаж байгааг шалгах</li>
+</ul>
+<h2 id="багшид-тайлбарлахдаа">Багшид тайлбарлахдаа</h2>
+<blockquote>
+<p>5-р долоо хоногийн гэрээ нь endpoint юу хүлээж авахыг хэлдэг. Энэ
+удаа хүний ажлыг эхнээс нь дуустал бичсэн. Хариу ирсний дараа амжилттай
+болсныг яаж мэдэх, алдаа гарвал юуг шалгахыг ч заасан. Slack холболтод
+шууд URL солиход болохгүй, adapter хэрэгтэйг тайлбарласан.</p>
+</blockquote>
+</div></div><div class="box"><div class="box-h"><span class="fname"><span class="ft ft-pdf">PDF</span>W07_Munkh-Orgil.pdf · 12 хуудас</span><span class="acts"><a class="btn" href="files/W07_Munkh-Orgil.pdf" download>Татах</a></span></div><div class="box-b markdown-body"><details><summary><b>Тайланг хуудсаар нь үзэх</b></summary><div class="pdfp"><img loading="lazy" src="../../assets/media/r-w07/p-01.jpg" alt="Тайлан, хуудас 1"><img loading="lazy" src="../../assets/media/r-w07/p-02.jpg" alt="Тайлан, хуудас 2"><img loading="lazy" src="../../assets/media/r-w07/p-03.jpg" alt="Тайлан, хуудас 3"><img loading="lazy" src="../../assets/media/r-w07/p-04.jpg" alt="Тайлан, хуудас 4"><img loading="lazy" src="../../assets/media/r-w07/p-05.jpg" alt="Тайлан, хуудас 5"><img loading="lazy" src="../../assets/media/r-w07/p-06.jpg" alt="Тайлан, хуудас 6"><img loading="lazy" src="../../assets/media/r-w07/p-07.jpg" alt="Тайлан, хуудас 7"><img loading="lazy" src="../../assets/media/r-w07/p-08.jpg" alt="Тайлан, хуудас 8"><img loading="lazy" src="../../assets/media/r-w07/p-09.jpg" alt="Тайлан, хуудас 9"><img loading="lazy" src="../../assets/media/r-w07/p-10.jpg" alt="Тайлан, хуудас 10"><img loading="lazy" src="../../assets/media/r-w07/p-11.jpg" alt="Тайлан, хуудас 11"><img loading="lazy" src="../../assets/media/r-w07/p-12.jpg" alt="Тайлан, хуудас 12"></div></details></div></div><nav class="pnav"><a class="pn prev" href="../w6/index.html"><small>← Өмнөх</small>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="pn next" href="../../team/w9/index.html"><small>Дараах →</small>Week 9 · Mini-Sprint: ADR, DoD, Retro</a></nav></main></div></body></html>

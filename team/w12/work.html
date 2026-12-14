@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 12 · M9 Docs-as-Code · Хийсэн ажил · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><b>ICSI438</b><span class="sep">/</span>Программ хангамжийн баримт бичиг</a><span class="sp"></span><span class="who-h">С.Мөнх-Оргил · 23B1NUM0124</span></header>
+<div class="wrap"><nav class="side"><a class="t-item" href="../../index.html"><span>Нүүр</span></a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="num">W1</span><span>Баримтжуулгын төрөл ба Persona</span></a><a class="t-item" href="../../labs/w2/index.html"><span class="num">W2</span><span>SRS загвар ба Traceability</span></a><a class="t-item" href="../../labs/w3/index.html"><span class="num">W3</span><span>SRS: Corg.ly API</span></a><a class="t-item" href="../../labs/w4/index.html"><span class="num">W4</span><span>arc42, C4, ADR</span></a><a class="t-item" href="../../labs/w5/index.html"><span class="num">W5</span><span>OpenAPI ба кодын жишээ</span></a><a class="t-item" href="../../labs/w6/index.html"><span class="num">W6</span><span>GitLab ба кодын баримтжуулалт</span></a><a class="t-item" href="../../labs/w7/index.html"><span class="num">W7</span><span>Заавар, лавлах, microcopy</span></a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../w9/index.html"><span class="num">W9</span><span>Mini-Sprint: ADR, DoD, Retro</span></a><a class="t-item" href="../w10/index.html"><span class="num">W10</span><span>M8 диаграмын багц</span></a><a class="t-item" href="../w11/index.html"><span class="num">W11</span><span>AI туршилт</span></a><a class="t-item on" href="index.html"><span class="num">W12</span><span>M9 Docs-as-Code</span></a><a class="t-item" href="../w13/index.html"><span class="num">W13</span><span>RAG аудит ба арчилгаа</span></a><a class="t-item" href="../w14/index.html"><span class="num">W14</span><span>Хоёр хэл (EN/MN), толь v1</span></a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span>Төслүүд</span></a><div class="t-sec hand">Эх материал</div><a class="t-item" href="../../handouts/index.html"><span>Багшийн даалгаврын бичгүүд</span></a></nav><main><div class="crumbs"><a href="../../index.html">Нүүр</a> <span class="cs">›</span> <a href="index.html">Week 12 · M9 Docs-as-Code</a></div><h1 class="ptitle"><span class="tag team">Баг</span>Week 12 · M9 Docs-as-Code</h1><div class="tabs"><a class="" href="index.html">Даалгавар</a><a class="on" href="work.html">Хийсэн ажил</a></div><div class="box"><table class="list"><tr><td><a href="files/W12-REPORT.md" download><span class="ft ft-md">MD</span>W12-REPORT.md</a></td><td class="muted">товч тайлан</td></tr><tr><td><a href="files/W12-EVIDENCE.csv" download><span class="ft ft-file">CSV</span>W12-EVIDENCE.csv</a></td><td class="muted">нотолгооны хүснэгт</td></tr></table></div><div class="box"><div class="box-b markdown-body"><h2 id="товч-дүгнэлт">Товч дүгнэлт</h2>
+<p>LearnLab AI-ийн баримтыг <strong>docs-as-code</strong> болгосон.
+Өөрөөр хэлбэл баримтыг кодтой хамт Git-д хадгалж, CI-аар шалгаж,
+MkDocs-оор сайт болгоно. <code>docs/</code> дотор 16 Markdown файл,
+таван диаграммын эх бүртгэгдсэн. Холбоос шалгагчийг зориудын эвдэрсэн
+холбоосоор туршсан. AI ноорог зөвхөн reviewer тохируулсан үед merge
+request нээдэг болсон.</p>
+<p>Багийн лекцийн нэгтгэлд гол эрсдэлийг тайлбарласан: API өөрчлөгдөхөд
+заавар хуучирна.</p>
+<h2 id="даалгаврын-шаардлага-ба-гүйцэтгэл">Даалгаврын шаардлага ба
+гүйцэтгэл</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Шаардлага (handout)</th>
+<th>Юу хийсэн</th>
+<th>Төлөв</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Task 1 · Markdown репо</td>
+<td><code>docs/</code>: 16 Markdown, 5 диаграммын эх, PNG, шаардлага ба
+API хэсэг. SRS-ийн дутуу хэсгийг тэмдэглэсэн</td>
+<td>Шалгасан</td>
+</tr>
+<tr class="even">
+<td>Task 2 · MkDocs + GitLab CI/CD</td>
+<td><code>mkdocs.yml</code>, <code>.gitlab-ci.yml</code>: дөрвөн YAML
+файлын синтакс уншигдсан, DoD тест тэнцсэн</td>
+<td>Локал шалгалт</td>
+</tr>
+<tr class="odd">
+<td>Task 3 · Vale + холбоос шалгагч</td>
+<td>Холбоос шалгагчийг туршсан (доор). Vale энэ удаа суугаагүй</td>
+<td>Хэсэгчлэн</td>
+</tr>
+<tr class="even">
+<td>Task 4 · AI ноорог pipeline</td>
+<td><code>scripts/ai_draft.py</code>: diff-ээс prompt, reviewer-гүй бол
+draft MR нээхгүй</td>
+<td>Бодит MR хүлээгдэж байсан</td>
+</tr>
+</tbody>
+</table>
+<h2 id="дэлгэрэнгүй">Дэлгэрэнгүй</h2>
+<h3 id="холбоос-шалгагчийн-туршилт">Холбоос шалгагчийн туршилт</h3>
+<p>Шалгагч ажилладгийг батлахын тулд гурван алхмаар туршсан:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Алхам</th>
+<th>Юу хийсэн</th>
+<th>Үр дүн</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Суурь</td>
+<td><code>python scripts/check_dod.py</code></td>
+<td>17 баримт, 0 асуудал, exit 0</td>
+</tr>
+<tr class="even">
+<td>2. Сөрөг туршилт</td>
+<td><code>missing-test.md</code> руу заасан холбоос түр нэмсэн</td>
+<td>1 эвдэрсэн холбоос илэрсэн, exit 1</td>
+</tr>
+<tr class="odd">
+<td>3. Сэргээсний дараа</td>
+<td>Холбоосыг зассан</td>
+<td>17 баримт, 0 асуудал, exit 0</td>
+</tr>
+</tbody>
+</table>
+<p>Exit код чухал: CI нь 0-г «амжилттай», 0-ээс ялгаатайг «унасан» гэж
+үздэг. Тиймээс эвдэрсэн холбоостой MR автоматаар зогсоно.</p>
+<h3 id="ai-ноорог-хүн-хянана">AI ноорог: хүн хянана</h3>
+<p><code>scripts/ai_draft.py</code> нь нэг файлын diff-ээс AI-д prompt
+бэлтгэнэ. Шинэ нөхцөл: <strong>reviewer тохируулаагүй бол draft MR
+нээхгүй.</strong> Ингэснээр AI-ийн бичсэн текст хүнээр хянагдахгүйгээр
+main руу орох боломжгүй.</p>
+<h3 id="ci-pipeline-ийн-5-шат">CI pipeline-ийн 5 шат</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Шат</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>lint</td>
+<td><code>check_dod.py</code> + codespell, markdown, vale</td>
+</tr>
+<tr class="even">
+<td>build</td>
+<td><code>mkdocs build --strict</code>, <code>site/</code> artifact</td>
+</tr>
+<tr class="odd">
+<td>check</td>
+<td>дотоод холбоос, гадаад холбоос (<code>allow_failure</code>)</td>
+</tr>
+<tr class="even">
+<td>deploy</td>
+<td>default branch → Pages, tag → docs-snapshot</td>
+</tr>
+<tr class="odd">
+<td>draft</td>
+<td>тохиргооны diff-тэй MR дээр гараар AI ноорог</td>
+</tr>
+</tbody>
+</table>
+<p>Vale-ийн дүрэм: <code>Forbidden.yml</code> (TBD, lorem ipsum, click
+here, coming soon) ба <code>Terms.yml</code> (LearnLab, Next.js, GitLab,
+PostgreSQL гэх мэт нэршил).</p>
+<p>AI ноорог <code>ANTHROPIC_API_KEY</code> байхгүй үед зөвхөн prompt
+үүсгэнэ, API дуудахгүй. Автомат merge хийх үйлдэл огт байхгүй.</p>
+<h2 id="миний-оролцоо">Миний оролцоо</h2>
+<p>Багийн Developer. Энэ долоо хоногийн тайланг өөр гишүүн бичсэн тул
+PDF хавсаргаагүй. Агуулгыг товчилж оруулсан.</p>
+<h2 id="жишээ-ба-үр-дүн">Жишээ ба үр дүн</h2>
+<p>Дөрвөн YAML файлын синтакс уншигдаж, DoD тест тэнцсэн. Бодит CI
+ажиллуулалт болон хүний review тайлангийн үед баталгаажаагүй.</p>
+<h2 id="ойлголтууд">Ойлголтууд</h2>
+<ul>
+<li><strong>Docs-as-code:</strong> баримтыг кодтой ижил хэрэгслээр (Git,
+MR, CI) удирдах арга.</li>
+<li><strong>Exit code:</strong> программ дуусахдаа буцаадаг тоо. 0 бол
+амжилттай, бусад бол алдаа.</li>
+<li><strong>Vale:</strong> нэр томьёо, хэв маягийн дүрмийг автоматаар
+шалгадаг хэрэгсэл.</li>
+</ul>
+<h2 id="үлдсэн-ажил">Үлдсэн ажил</h2>
+<ul>
+<li>GitLab дээр pipeline ногоон болсныг харуулах</li>
+<li>Vale-ийг суулгаж дахин ажиллуулах</li>
+<li>Built HTML дээр LinkChecker-ийг тусад нь ажиллуулах</li>
+<li>Бодит AI draft MR-ийг хүнээр хянуулах</li>
+</ul>
+<h2 id="багшид-тайлбарлахдаа">Багшид тайлбарлахдаа</h2>
+<blockquote>
+<p>API нэг талбарын нэрээ солиход хуучин зааврыг дагасан хүн 400 алдаа
+авч болно. Тиймээс кодын өөрчлөлттэй хамт баримтын өөрчлөлтийг Git-д
+хянадаг. AI санал бэлтгэж болно, харин хүн хянасны дараа нэгтгэнэ.</p>
+</blockquote>
+</div></div><nav class="pnav"><a class="pn prev" href="../w11/index.html"><small>← Өмнөх</small>Week 11 · AI туршилт</a><a class="pn next" href="../w13/index.html"><small>Дараах →</small>Week 13 · RAG аудит ба арчилгаа</a></nav></main></div></body></html>

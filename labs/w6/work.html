@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 6 · GitLab ба кодын баримтжуулалт · Хийсэн ажил · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><b>ICSI438</b><span class="sep">/</span>Программ хангамжийн баримт бичиг</a><span class="sp"></span><span class="who-h">С.Мөнх-Оргил · 23B1NUM0124</span></header>
+<div class="wrap"><nav class="side"><a class="t-item" href="../../index.html"><span>Нүүр</span></a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../w1/index.html"><span class="num">W1</span><span>Баримтжуулгын төрөл ба Persona</span></a><a class="t-item" href="../w2/index.html"><span class="num">W2</span><span>SRS загвар ба Traceability</span></a><a class="t-item" href="../w3/index.html"><span class="num">W3</span><span>SRS: Corg.ly API</span></a><a class="t-item" href="../w4/index.html"><span class="num">W4</span><span>arc42, C4, ADR</span></a><a class="t-item" href="../w5/index.html"><span class="num">W5</span><span>OpenAPI ба кодын жишээ</span></a><a class="t-item on" href="index.html"><span class="num">W6</span><span>GitLab ба кодын баримтжуулалт</span></a><a class="t-item" href="../w7/index.html"><span class="num">W7</span><span>Заавар, лавлах, microcopy</span></a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="num">W9</span><span>Mini-Sprint: ADR, DoD, Retro</span></a><a class="t-item" href="../../team/w10/index.html"><span class="num">W10</span><span>M8 диаграмын багц</span></a><a class="t-item" href="../../team/w11/index.html"><span class="num">W11</span><span>AI туршилт</span></a><a class="t-item" href="../../team/w12/index.html"><span class="num">W12</span><span>M9 Docs-as-Code</span></a><a class="t-item" href="../../team/w13/index.html"><span class="num">W13</span><span>RAG аудит ба арчилгаа</span></a><a class="t-item" href="../../team/w14/index.html"><span class="num">W14</span><span>Хоёр хэл (EN/MN), толь v1</span></a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span>Төслүүд</span></a><div class="t-sec hand">Эх материал</div><a class="t-item" href="../../handouts/index.html"><span>Багшийн даалгаврын бичгүүд</span></a></nav><main><div class="crumbs"><a href="../../index.html">Нүүр</a> <span class="cs">›</span> <a href="index.html">Week 6 · GitLab ба кодын баримтжуулалт</a></div><h1 class="ptitle"><span class="tag lab">Лаб</span>Week 6 · GitLab ба кодын баримтжуулалт</h1><div class="tabs"><a class="" href="index.html">Даалгавар</a><a class="on" href="work.html">Хийсэн ажил</a></div><div class="box"><table class="list"><tr><td><a href="files/W06_Munkh-Orgil.pdf" download><span class="ft ft-pdf">PDF</span>W06_Munkh-Orgil.pdf</a></td><td class="muted">лабын тайлан (бүтэн)</td></tr><tr><td><a href="files/W06-REPORT.md" download><span class="ft ft-md">MD</span>W06-REPORT.md</a></td><td class="muted">товч тайлан</td></tr><tr><td><a href="files/W06-EVIDENCE.csv" download><span class="ft ft-file">CSV</span>W06-EVIDENCE.csv</a></td><td class="muted">нотолгооны хүснэгт</td></tr></table></div><div class="box"><div class="box-b markdown-body"><h2 id="товч-дүгнэлт">Товч дүгнэлт</h2>
+<p>W5-ийн Corg.ly API-ийг үргэлжлүүлж, <strong>5 endpoint-ийг 5 Python
+method</strong> болгон docstring бичсэн. AI-ийн бичсэн docstring-ийг
+кодтой тулгаж, гурван хуурамч мэдэгдэл илрүүлсэн. Тайлбарт бичсэн зүйл
+кодонд байгааг <strong>гурван автомат шалгалт</strong> батална:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Шалгалт</th>
+<th>Команд</th>
+<th>Үр дүн</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Зан төлөв + docstring хамралт</td>
+<td><code>python -m unittest discover -s tests -v</code></td>
+<td><strong>8 passed</strong></td>
+</tr>
+<tr class="even">
+<td>AI-ийн hallucination (reflection)</td>
+<td><code>python test_ai_hallucinations.py</code></td>
+<td><strong>2 passed</strong></td>
+</tr>
+<tr class="odd">
+<td>Docstring доторх жишээ</td>
+<td><code>python -m doctest -v manual_docstring.py</code></td>
+<td><strong>33 passed</strong></td>
+</tr>
+<tr class="even">
+<td>Sphinx build</td>
+<td><code>sphinx-build -W -b html docs/source public</code></td>
+<td>Ажиллуулаагүй (багц татагдаагүй)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="даалгаврын-шаардлага-ба-гүйцэтгэл">Даалгаврын шаардлага ба
+гүйцэтгэл</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Шаардлага (handout)</th>
+<th>Юу хийсэн</th>
+<th>Төлөв</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>US-6.1 · Нийтийн тэмдэгт бүрт тайлбар, параметр, буцаах төрөл,
+алдаа, жишээ</td>
+<td>5 dataclass + <code>PetService</code>-ийн 6 method. Google-style.
+Private helper-үүдийг шалтгаантай нь хассан</td>
+<td>Код ба тест бэлэн</td>
+</tr>
+<tr class="even">
+<td>US-6.2 · GitLab CI-аар Sphinx (<code>-W</code>), Pages</td>
+<td><code>conf.py</code>, <code>index.rst</code>,
+<code>requirements.txt</code>, <code>.gitlab-ci.yml</code></td>
+<td>Remote build шалгаагүй</td>
+</tr>
+<tr class="odd">
+<td>US-6.3 · Гар vs AI diff, 5 зарчмын аудит, ≥1 зохиосон API</td>
+<td><code>ai_generated_draft.md</code>, <code>manual_vs_ai.diff</code>,
+<code>bhatti_audit_table.md</code>. 3 hallucination</td>
+<td>Бэлэн</td>
+</tr>
+<tr class="even">
+<td>US-6.4 · TODO/FIXME → GitLab Issue</td>
+<td><code>technical_debt.md</code>: шилжүүлэх хүснэгт,
+<code># TODO(#…)</code> загвар</td>
+<td>Issue үүсгээгүй</td>
+</tr>
+<tr class="odd">
+<td>UE-6 (d) · AI-ийн дурдсан method бий эсэхийг шалгах тест</td>
+<td><code>test_ai_hallucinations.py</code></td>
+<td>2/2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="дэлгэрэнгүй">Дэлгэрэнгүй</h2>
+<h3 id="1-api--method">1. API → method</h3>
+<table>
+<thead>
+<tr class="header">
+<th>W5 endpoint</th>
+<th>W6 method</th>
+<th>Юу хийдэг</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST /v1/pets/register</code></td>
+<td><code>register_pet()</code></td>
+<td>Профайл үүсгэх</td>
+</tr>
+<tr class="even">
+<td><code>POST /v1/pets/upload-photo</code></td>
+<td><code>upload_pet_photo()</code></td>
+<td>JPEG/PNG metadata шалгаж URL буцаах</td>
+</tr>
+<tr class="odd">
+<td><code>POST /v1/audio/translate-bark</code></td>
+<td><code>translate_bark()</code></td>
+<td>WAV шалгаж демо орчуулга буцаах</td>
+</tr>
+<tr class="even">
+<td><code>POST /v1/webhooks/subscribe</code></td>
+<td><code>subscribe_webhook()</code></td>
+<td>HTTPS callback, event type шалгах</td>
+</tr>
+<tr class="odd">
+<td><code>POST /v1/pets/activity-query</code></td>
+<td><code>query_pet_activity()</code></td>
+<td>ISO 8601 мужаар event шүүх</td>
+</tr>
+</tbody>
+</table>
+<p>Бүх жишээ нэг domain-ийг ашигладаг: Einstein нохой,
+<code>corgi_98231</code>, <code>evt_2301</code>,
+<code>pet.activity</code>.</p>
+<p><strong>Чухал хязгаарлалт:</strong> серверийн эх код хавсаргагдаагүй
+тул <code>manual_docstring.py</code> нь W5-ийн гэрээнд нийцсэн
+<strong>in-memory reference implementation</strong>. Бодит storage, ML
+загвар, өгөгдлийн сан байхгүй гэдгийг docstring-д ил бичсэн.</p>
+<h3 id="2-нэг-docstring-ийн-жишээ">2. Нэг docstring-ийн жишээ</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> translate_bark(<span class="va">self</span>, pet_id: <span class="bu">str</span>, audio_path: <span class="bu">str</span>, language: <span class="bu">str</span> <span class="op">=</span> <span class="st">&quot;en&quot;</span>):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Return a deterministic demo translation for a WAV recording.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">    This method does not call an ML model. ...</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Raises:</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">        KeyError: If ``pet_id`` is not registered.</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">        ValueError: If the audio path does not end in ``.wav`` ...</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    Example:</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">        &gt;&gt;&gt; result = service.translate_bark(&quot;corgi_98231&quot;, &quot;samples/einstein_bark.wav&quot;, &quot;en&quot;)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">        &gt;&gt;&gt; result.meaning</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">        &#39;I am excited and want to play.&#39;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span></code></pre></div>
+<p><code>&gt;&gt;&gt;</code> мөрүүд doctest-ээр ажилладаг. Код
+өөрчлөгдөж жишээ хуучирвал тест унана.</p>
+<h3 id="3-яагаад-private-helper-ийг-хассан-бэ">3. Яагаад private
+helper-ийг хассан бэ?</h3>
+<p><code>_require_text</code>, <code>_require_pet</code>,
+<code>_parse_aware_datetime</code> нь дотоод хэрэгжилт. Лавлахад орвол
+хэрэглэгч тэдгээрийг дуудаж, дараа нь өөрчлөгдөхөд эвдэрнэ. Тиймээс
+<code>__all__</code>-д оруулаагүй, кодонд шалтгааныг comment-оор
+бичсэн.</p>
+<h3 id="4-ai-ийн-гурван-хуурамч-мэдэгдэл">4. AI-ийн гурван хуурамч
+мэдэгдэл</h3>
+<table>
+<thead>
+<tr class="header">
+<th>AI юу гэж бичсэн</th>
+<th>Кодоор шалгахад</th>
+<th>Засвар</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>predict_pet_mood()</code> method бий</td>
+<td><code>hasattr(PetService, "predict_pet_mood")</code> → False</td>
+<td>Устгасан</td>
+</tr>
+<tr class="even">
+<td><code>translate_bark</code> ML загвар дуудаж ≥0.98 итгэлцэл
+өгнө</td>
+<td>Гадаад загвар дууддаггүй, тогтмол 0.94</td>
+<td>«Демо хариу» гэж тодруулсан</td>
+</tr>
+<tr class="odd">
+<td>Эзэмшигч биш бол <code>PermissionError</code></td>
+<td>Service давхаргад ийм шалгалт алга</td>
+<td>Хассан</td>
+</tr>
+</tbody>
+</table>
+<p>Гурвуулаа үнэмшилтэй боловч худал. <strong>Sphinx-ийн цэвэр build
+зохиосон method-ийг дангаараа илрүүлдэггүй</strong>, тиймээс reflection
+тест хэрэгтэй.</p>
+<h3 id="5-ci-pipeline">5. CI pipeline</h3>
+<p><code>unit_tests</code> stage эхэлж ажиллана. Дараа нь default branch
+дээр <code>pages</code> stage
+<code>sphinx-build -W -b html docs/source public</code> ажиллуулна.
+<code>-W</code> нь анхааруулга гарвал build-ийг унагана.</p>
+<h2 id="ойлголтууд">Ойлголтууд</h2>
+<ul>
+<li><strong>Docstring:</strong> функцийн доторх тайлбар. Sphinx Napoleon
+үүнээс лавлах сайт үүсгэнэ.</li>
+<li><strong>Doctest:</strong> docstring дахь жишээг тест болгон
+ажиллуулна.</li>
+<li><strong>Reflection:</strong> программ өөрийн класс, method-ыг шалгах
+боломж (<code>getattr</code>, <code>inspect</code>).</li>
+<li><strong>Hallucination:</strong> AI бодит бус зүйлийг итгэлтэйгээр
+бичих.</li>
+</ul>
+<h2 id="шударга-тэмдэглэл-ба-үлдсэн-ажил">Шударга тэмдэглэл ба үлдсэн
+ажил</h2>
+<ul>
+<li>Sphinx багцыг суулгаж <code>-W</code> build алдаагүй болохыг
+харуулах</li>
+<li>GitLab Pages дээр лавлахыг нийтлэх</li>
+<li><code>technical_debt.md</code>-ийн мөр бүрийг жинхэнэ GitLab issue
+болгож, <code>TODO(#)</code>-д дугаар тавих</li>
+</ul>
+<h2 id="багшид-тайлбарлахдаа">Багшид тайлбарлахдаа</h2>
+<blockquote>
+<p>AI үнэмшилтэй нэр зохиож чаддаг. Тиймээс тайлбарыг уншаад зөв гэж
+дүгнэхийн оронд дурдсан method үнэхээр байгаа эсэхийг reflection-оор
+шалгасан. Дараа нь 33 жишээг doctest-ээр ажиллуулж үр дүнг нь
+тулгасан.</p>
+</blockquote>
+</div></div><div class="box"><div class="box-h"><span class="fname"><span class="ft ft-pdf">PDF</span>W06_Munkh-Orgil.pdf · 27 хуудас</span><span class="acts"><a class="btn" href="files/W06_Munkh-Orgil.pdf" download>Татах</a></span></div><div class="box-b markdown-body"><details><summary><b>Тайланг хуудсаар нь үзэх</b></summary><div class="pdfp"><img loading="lazy" src="../../assets/media/r-w06/p-01.jpg" alt="Тайлан, хуудас 1"><img loading="lazy" src="../../assets/media/r-w06/p-02.jpg" alt="Тайлан, хуудас 2"><img loading="lazy" src="../../assets/media/r-w06/p-03.jpg" alt="Тайлан, хуудас 3"><img loading="lazy" src="../../assets/media/r-w06/p-04.jpg" alt="Тайлан, хуудас 4"><img loading="lazy" src="../../assets/media/r-w06/p-05.jpg" alt="Тайлан, хуудас 5"><img loading="lazy" src="../../assets/media/r-w06/p-06.jpg" alt="Тайлан, хуудас 6"><img loading="lazy" src="../../assets/media/r-w06/p-07.jpg" alt="Тайлан, хуудас 7"><img loading="lazy" src="../../assets/media/r-w06/p-08.jpg" alt="Тайлан, хуудас 8"><img loading="lazy" src="../../assets/media/r-w06/p-09.jpg" alt="Тайлан, хуудас 9"><img loading="lazy" src="../../assets/media/r-w06/p-10.jpg" alt="Тайлан, хуудас 10"><img loading="lazy" src="../../assets/media/r-w06/p-11.jpg" alt="Тайлан, хуудас 11"><img loading="lazy" src="../../assets/media/r-w06/p-12.jpg" alt="Тайлан, хуудас 12"><img loading="lazy" src="../../assets/media/r-w06/p-13.jpg" alt="Тайлан, хуудас 13"><img loading="lazy" src="../../assets/media/r-w06/p-14.jpg" alt="Тайлан, хуудас 14"><img loading="lazy" src="../../assets/media/r-w06/p-15.jpg" alt="Тайлан, хуудас 15"><img loading="lazy" src="../../assets/media/r-w06/p-16.jpg" alt="Тайлан, хуудас 16"><img loading="lazy" src="../../assets/media/r-w06/p-17.jpg" alt="Тайлан, хуудас 17"><img loading="lazy" src="../../assets/media/r-w06/p-18.jpg" alt="Тайлан, хуудас 18"><img loading="lazy" src="../../assets/media/r-w06/p-19.jpg" alt="Тайлан, хуудас 19"><img loading="lazy" src="../../assets/media/r-w06/p-20.jpg" alt="Тайлан, хуудас 20"><img loading="lazy" src="../../assets/media/r-w06/p-21.jpg" alt="Тайлан, хуудас 21"><img loading="lazy" src="../../assets/media/r-w06/p-22.jpg" alt="Тайлан, хуудас 22"><img loading="lazy" src="../../assets/media/r-w06/p-23.jpg" alt="Тайлан, хуудас 23"><img loading="lazy" src="../../assets/media/r-w06/p-24.jpg" alt="Тайлан, хуудас 24"><img loading="lazy" src="../../assets/media/r-w06/p-25.jpg" alt="Тайлан, хуудас 25"><img loading="lazy" src="../../assets/media/r-w06/p-26.jpg" alt="Тайлан, хуудас 26"><img loading="lazy" src="../../assets/media/r-w06/p-27.jpg" alt="Тайлан, хуудас 27"></div></details></div></div><nav class="pnav"><a class="pn prev" href="../w5/index.html"><small>← Өмнөх</small>Week 5 · OpenAPI ба кодын жишээ</a><a class="pn next" href="../w7/index.html"><small>Дараах →</small>Week 7 · Заавар, лавлах, microcopy</a></nav></main></div></body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 14 · Хоёр хэл (EN/MN), толь v1 · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><b>ICSI438</b><span class="sep">/</span>Программ хангамжийн баримт бичиг</a><span class="sp"></span><span class="who-h">С.Мөнх-Оргил · 23B1NUM0124</span></header>
+<div class="wrap"><nav class="side"><a class="t-item" href="../../index.html"><span>Нүүр</span></a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="num">W1</span><span>Баримтжуулгын төрөл ба Persona</span></a><a class="t-item" href="../../labs/w2/index.html"><span class="num">W2</span><span>SRS загвар ба Traceability</span></a><a class="t-item" href="../../labs/w3/index.html"><span class="num">W3</span><span>SRS: Corg.ly API</span></a><a class="t-item" href="../../labs/w4/index.html"><span class="num">W4</span><span>arc42, C4, ADR</span></a><a class="t-item" href="../../labs/w5/index.html"><span class="num">W5</span><span>OpenAPI ба кодын жишээ</span></a><a class="t-item" href="../../labs/w6/index.html"><span class="num">W6</span><span>GitLab ба кодын баримтжуулалт</span></a><a class="t-item" href="../../labs/w7/index.html"><span class="num">W7</span><span>Заавар, лавлах, microcopy</span></a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../w9/index.html"><span class="num">W9</span><span>Mini-Sprint: ADR, DoD, Retro</span></a><a class="t-item" href="../w10/index.html"><span class="num">W10</span><span>M8 диаграмын багц</span></a><a class="t-item" href="../w11/index.html"><span class="num">W11</span><span>AI туршилт</span></a><a class="t-item" href="../w12/index.html"><span class="num">W12</span><span>M9 Docs-as-Code</span></a><a class="t-item" href="../w13/index.html"><span class="num">W13</span><span>RAG аудит ба арчилгаа</span></a><a class="t-item on" href="index.html"><span class="num">W14</span><span>Хоёр хэл (EN/MN), толь v1</span></a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span>Төслүүд</span></a><div class="t-sec hand">Эх материал</div><a class="t-item" href="../../handouts/index.html"><span>Багшийн даалгаврын бичгүүд</span></a></nav><main><div class="crumbs"><a href="../../index.html">Нүүр</a></div><h1 class="ptitle"><span class="tag team">Баг</span>Week 14 · Хоёр хэл (EN/MN), толь v1</h1><div class="tabs"><a class="on" href="index.html">Даалгавар</a><a class="" href="work.html">Хийсэн ажил</a></div><div class="task markdown-body"><p class="lead">Төслийн баримтыг англи, монгол хоёр хэлээр зэрэгцүүлэн хөтлөх: хэлний хавтас ба сэлгэгч, нэр томьёоны сан (termbase), машин орчуулгыг шалгаж бүртгэх, дутуу орчуулгыг CI-ээр барих, нэр томьёоны толь v1.</p>
+<p class="muted">Seminar 14 · Lab 14 · Homework 14 · M10 (эцсийн хамгаалалт) бэлтгэл</p>
+<h2>Семинар 14 (90 мин)</h2>
+<div class="story"><div class="st">Хэлэлцүүлэг: 4 булан, 3 өгүүлбэр</div><ul>
+<li>«IT багт зөвхөн англи баримт хангалттай»</li>
+<li>«Машин орчуулга хүн орчуулагчийг орлож чадна» (Tier 1 raw · Tier 2 light post-edit · Tier 3 full review)</li>
+<li>«Монгол бичвэрт англи нэр томьёог хэвээр үлдээх» (translate / transliterate / keep)</li>
+<li>Санал зөрөлдөөн бүрийг termbase-ийн тодорхой дүрэм болгох</li></ul></div>
+<div class="story"><div class="st">Workshop 1–2 ба peer review</div><ul>
+<li><code>docs/en</code>, <code>docs/mn</code> ижил файлын нэртэй, навигацид хэл сэлгэгч, README-д эх хэлийг заах</li>
+<li>5 баганатай termbase (EN, MN, Definition, Decision, Status), SRS ба архитектураас 20+ нэр томьёо</li>
+<li>Орчуулсан бүлгийг өөр багтай солилцож, 3 tier-ээр үнэлж, PR-д 3 тодорхой сэтгэгдэл бичих</li></ul></div>
+<h2>Лаб 14 (90 мин)</h2>
+<div class="story"><div class="st">Part A · Бүтэц (20 мин)</div><ul>
+<li><code>docs/en</code>, <code>docs/mn</code> хавтас, файлын нэр яг ижил</li>
+<li><code>mkdocs-static-i18n</code> тохируулж, дотор хуудсан дээр сэлгэхэд ижил хуудас руу шилжих, 404 гарахгүй</li></ul></div>
+<div class="story"><div class="st">Part B · Termbase (20 мин)</div><ul>
+<li><code>docs/termbase.csv</code>: en, mn, definition, decision, status</li>
+<li>Өөрийн SRS, arc42-оос 20+ нэр томьёо, тус бүр translate / transliterate / keep</li></ul></div>
+<div class="story"><div class="st">Part C · Орчуулга (25 мин)</div><ul>
+<li>Нэг бүлгийг DeepL-ээр (толь оруулж), хоёр дахийг GPT-4-өөр (тольтой prompt) орчуулах</li>
+<li>Код, команд, файлын замыг хөндөхгүй; хуудсыг raw / reviewed / approved гэж тэмдэглэх</li>
+<li>Лог: хэрэгсэл, огноо, prompt, засвар, tier</li></ul></div>
+<div class="story"><div class="st">Part D · CI шалгалт (15 мин)</div><ul>
+<li><code>scripts/check_translations.py</code>: англи файлд монгол хос байхгүй бол non-zero</li>
+<li>CI-д алхам болгон нэмж, PR дээр ажиллуулах</li></ul></div>
+<div class="story"><div class="st">Part E · Хүлээлгэн өгөх (10 мин)</div><ul>
+<li>Хоёр хэлний build алдаагүй, termbase 20+, нэг бүлэг тольтой тулгагдсан, лог бүрэн, бүгд commit хийгдсэн</li></ul></div>
+<h2>Гэрийн даалгавар 14</h2>
+<div class="story"><div class="st">Task 1–4</div><ul>
+<li>EN/MN бүтцийг дуусгах: зэрэгцээ мод, нийтлэгдсэн сайт дээр сэлгэгч, хуудас бүрт current / outdated / missing</li>
+<li>Нэр томьёоны толь v1: 20+, 5 багана, PR-ээр багийн гишүүн хянаж батлах</li>
+<li>Хэрэглэгчийн гарын авлагын нэг бүлгийг орчуулж, толиор шалгаж, логт бичих</li>
+<li>AI ашиглалтын тусгал (1 хуудас): юуг сайн хийсэн, ямар алдаа зассан, юуг AI-д даатгахгүй</li></ul></div>
+<h2>Хүлээлгэн өгөх зүйл (Definition of Done)</h2><ul class="check">
+<li>D-01 Хоёр хэлтэй репо, сэлгэгч, төлөвийн тэмдэглэгээ</li>
+<li>D-02 Нэр томьёоны толь v1 (≥ 20) ба PR review</li>
+<li>D-03 Орчуулж толиор шалгасан бүлэг</li>
+<li>D-04 Орчуулгын лог (хэрэгсэл, огноо, prompt, хянагч)</li>
+<li>D-05 Нэг хуудас AI тусгал</li></ul>
+<p class="muted">M10 (эцсийн дүнгийн 15%): Week 15-д сайтаа шууд үзүүлэх, AI тусгал, сургамж · 10 + 5 мин.</p>
+<h2>Ном зүй</h2>
+<p><a href="../../handouts/s14.html">Seminar 14: English and Mongolian in IT Docs →</a></p>
+<p><a href="../../handouts/l14.html">Lab 14: Build an EN/MN Documentation Site →</a></p>
+<p><a href="../../handouts/h14.html">Homework 14: Terminology Glossary v1 →</a></p></div><nav class="pnav"><a class="pn prev" href="../w13/index.html"><small>← Өмнөх</small>Week 13 · RAG аудит ба арчилгаа</a><a class="pn next" href="../../project/index.html"><small>Дараах →</small>Төслүүд</a></nav></main></div></body></html>

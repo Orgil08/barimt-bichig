@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 14 · Хоёр хэл (EN/MN), толь v1 · Хийсэн ажил · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><b>ICSI438</b><span class="sep">/</span>Программ хангамжийн баримт бичиг</a><span class="sp"></span><span class="who-h">С.Мөнх-Оргил · 23B1NUM0124</span></header>
+<div class="wrap"><nav class="side"><a class="t-item" href="../../index.html"><span>Нүүр</span></a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="num">W1</span><span>Баримтжуулгын төрөл ба Persona</span></a><a class="t-item" href="../../labs/w2/index.html"><span class="num">W2</span><span>SRS загвар ба Traceability</span></a><a class="t-item" href="../../labs/w3/index.html"><span class="num">W3</span><span>SRS: Corg.ly API</span></a><a class="t-item" href="../../labs/w4/index.html"><span class="num">W4</span><span>arc42, C4, ADR</span></a><a class="t-item" href="../../labs/w5/index.html"><span class="num">W5</span><span>OpenAPI ба кодын жишээ</span></a><a class="t-item" href="../../labs/w6/index.html"><span class="num">W6</span><span>GitLab ба кодын баримтжуулалт</span></a><a class="t-item" href="../../labs/w7/index.html"><span class="num">W7</span><span>Заавар, лавлах, microcopy</span></a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../w9/index.html"><span class="num">W9</span><span>Mini-Sprint: ADR, DoD, Retro</span></a><a class="t-item" href="../w10/index.html"><span class="num">W10</span><span>M8 диаграмын багц</span></a><a class="t-item" href="../w11/index.html"><span class="num">W11</span><span>AI туршилт</span></a><a class="t-item" href="../w12/index.html"><span class="num">W12</span><span>M9 Docs-as-Code</span></a><a class="t-item" href="../w13/index.html"><span class="num">W13</span><span>RAG аудит ба арчилгаа</span></a><a class="t-item on" href="index.html"><span class="num">W14</span><span>Хоёр хэл (EN/MN), толь v1</span></a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span>Төслүүд</span></a><div class="t-sec hand">Эх материал</div><a class="t-item" href="../../handouts/index.html"><span>Багшийн даалгаврын бичгүүд</span></a></nav><main><div class="crumbs"><a href="../../index.html">Нүүр</a> <span class="cs">›</span> <a href="index.html">Week 14 · Хоёр хэл (EN/MN), толь v1</a></div><h1 class="ptitle"><span class="tag team">Баг</span>Week 14 · Хоёр хэл (EN/MN), толь v1</h1><div class="tabs"><a class="" href="index.html">Даалгавар</a><a class="on" href="work.html">Хийсэн ажил</a></div><div class="box"><table class="list"><tr><td><a href="files/W14_Munkh-Orgil.pdf" download><span class="ft ft-pdf">PDF</span>W14_Munkh-Orgil.pdf</a></td><td class="muted">лабын тайлан (бүтэн)</td></tr></table></div><div class="box"><div class="box-b markdown-body"><h2 id="товч-дүгнэлт">Товч дүгнэлт</h2>
+<p>LearnLab AI-ийн баримтыг <strong>англи, монгол хоёр хэлээр</strong>
+зэрэгцүүлэн хөтлөх бүтэц хийж, <strong>Terminology Glossary
+v1</strong>-ийг 36 нэр томьёотой болгосон. Getting started бүлгийг
+монгол руу орчуулж, хүнээр шалгасан. AI-ийн хэрэглээг баталгаажуулалтын
+бүртгэлд бичиж, нэг хуудас тусгал гаргасан.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>Репо</td>
+<td>gitlab.com/barim-bichig-group/barimt-bichig</td>
+</tr>
+<tr class="even">
+<td>Сайт</td>
+<td>barimt-bichig-9b296b.gitlab.io</td>
+</tr>
+<tr class="odd">
+<td>Эх хэл</td>
+<td>Англи (<code>docs/bilingual/en/</code>)</td>
+</tr>
+<tr class="even">
+<td>Орчуулга</td>
+<td>Монгол (<code>docs/bilingual/mn/</code>, файлын нэр ижил)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="даалгаврын-шаардлага-ба-гүйцэтгэл">Даалгаврын шаардлага ба
+гүйцэтгэл</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Хүлээлгэн өгөх</th>
+<th>Байршил</th>
+<th>Төлөв</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D-01</td>
+<td>EN/MN бүтэц, хэл солих холбоос, төлөвийн тэмдэг</td>
+<td><code>docs/bilingual/en/</code>,
+<code>docs/bilingual/mn/</code></td>
+<td>Бэлэн</td>
+</tr>
+<tr class="even">
+<td>D-02</td>
+<td>Glossary v1, 36 нэр томьёо</td>
+<td><code>docs/termbase.csv</code>,
+<code>docs/bilingual/glossary.md</code></td>
+<td>Бэлэн, peer review хүлээж байна</td>
+</tr>
+<tr class="odd">
+<td>D-03</td>
+<td>Орчуулж шалгасан бүлэг</td>
+<td><code>docs/bilingual/mn/getting-started.md</code></td>
+<td>Бэлэн (reviewed)</td>
+</tr>
+<tr class="even">
+<td>D-04</td>
+<td>Баталгаажуулалтын бүртгэл</td>
+<td><code>docs/team/ai/verification-log-w14.md</code></td>
+<td>Бэлэн</td>
+</tr>
+<tr class="odd">
+<td>D-05</td>
+<td>AI тусгал (1 хуудас)</td>
+<td><code>docs/bilingual/ai-reflection.md</code></td>
+<td>Бэлэн</td>
+</tr>
+</tbody>
+</table>
+<h2 id="дэлгэрэнгүй">Дэлгэрэнгүй</h2>
+<h3 id="1-enmn-бүтэц-task-1">1. EN/MN бүтэц (Task 1)</h3>
+<pre class="text"><code>docs/bilingual/
+├── en/   index.md · getting-started.md · architecture.md   (эх хэл)
+├── mn/   ижил нэртэй гурван файл                              (орчуулга)
+└── glossary.md
+docs/termbase.csv
+scripts/check_translations.py   (CI-ийн translations job)</code></pre>
+<p>Хуудас бүр хоёр тэмдэгтэй:</p>
+<ul>
+<li><strong>Төлөв</strong> (current / outdated / missing): орчуулга
+эхтэйгээ таарч байгаа эсэх</li>
+<li><strong>Түвшин</strong> (raw / reviewed / approved): орчуулгыг хэр
+шалгасан</li>
+</ul>
+<p>Хуудасны дээд талд <code>English | Монгол</code> холбоос байна.
+Файлын нэр ижил тул 404 гарахгүй. <code>check_translations.py</code> нь
+merge request бүр дээр гурван зүйлийг шалгана: дутуу хуудас, хоцорсон
+хуудас, монгол хуудсанд англиар үлдсэн нэр томьёо.</p>
+<h3 id="2-glossary-v1-task-2">2. Glossary v1 (Task 2)</h3>
+<p>Week 13-ийн 26 нэр томьёог <strong>36</strong> болгож өргөтгөсөн.
+31–36-г монгол бүлгийг шалгах явцад олж нэмсэн. Нэр томьёо бүр 5
+баганатай: en, mn, definition, decision, status.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Шийдвэр</th>
+<th>Утга</th>
+<th>Жишээ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>translate</td>
+<td>Монгол үгээр</td>
+<td>deployment → байршуулалт, problem → бодлого, score → оноо</td>
+</tr>
+<tr class="even">
+<td>transliterate</td>
+<td>Англи дуудлагыг кирилээр</td>
+<td>repository → репозитори, audit → аудит</td>
+</tr>
+<tr class="odd">
+<td>keep</td>
+<td>Англиар нь үлдээнэ</td>
+<td>merge request, pipeline, front matter, Definition of Done</td>
+</tr>
+</tbody>
+</table>
+<p><strong>approved</strong> нь тухайн үг апп эсвэл нийтлэгдсэн хуудсанд
+аль хэдийн хэрэглэгддэг гэсэн үг. <strong>draft</strong> нь багийн
+гишүүн MR дээр батлахыг хүлээж байгаа үг.</p>
+<h3 id="3-getting-started-бүлэг-task-3">3. Getting started бүлэг (Task
+3)</h3>
+<p>Хэсгүүд: Before you start → Submit your first answer → Read the
+review → What is not saved yet → Next step. Жишээ нь:</p>
+<table>
+<thead>
+<tr class="header">
+<th>English (эх)</th>
+<th>Монгол (reviewed)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Write your answer in the code editor. The editor starts with the
+starter code for that problem.</td>
+<td>Хариултаа код засварлагчид бичнэ. Засварлагч тухайн бодлогын эхлэх
+кодтой нээгдэнэ.</td>
+</tr>
+</tbody>
+</table>
+<p>Нэр томьёо нь толийн дагуу орсон: code editor → код засварлагч,
+starter code → эхлэх код.</p>
+<h3 id="4-баталгаажуулалтын-бүртгэл-ба-олдсон-алдаа">4.
+Баталгаажуулалтын бүртгэл ба олдсон алдаа</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Огноо</th>
+<th>Хэрэгсэл</th>
+<th>Юу хийсэн</th>
+<th>Түвшин</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>2026-12-09</td>
+<td>Claude (sonnet), Claude Code</td>
+<td><code>mn/getting-started.md</code> орчуулга</td>
+<td>reviewed</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2026-12-09</td>
+<td>Claude (sonnet)</td>
+<td><code>mn/index.md</code>, <code>mn/architecture.md</code></td>
+<td>raw</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>2026-12-14</td>
+<td>Claude (opus), claude.ai</td>
+<td>Бүх MN хуудсыг эх ба толитой тулгаж шалгасан</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Prompt нь лабын загварыг дагасан: «Use ONLY the glossary terms… Keep
+all code spans, CLI commands, and file paths unchanged…».</p>
+<p>Шалгалтаар олдсон алдаанууд:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Төрөл</th>
+<th>Жишээ</th>
+<th>Засвар</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Утгын алдаа</td>
+<td>«Both chapters exist in Mongolian» → «Хоёр бүлэг
+<strong>англи</strong> хэлээр…»</td>
+<td>«…монгол хэлээр ижил нэртэй байна»</td>
+</tr>
+<tr class="even">
+<td>Тийн ялгал</td>
+<td>«ангилалыг», «хөтөчөөс»</td>
+<td>«ангиллыг», «хөтчөөс»</td>
+</tr>
+<tr class="odd">
+<td>Шууд орчуулга</td>
+<td>Амьгүй юманд «Тэд» (англи «They»)</td>
+<td>«Эдгээр нь»</td>
+</tr>
+<tr class="even">
+<td>Эх хэлний алдаа</td>
+<td>Англи эх «AI key» гэж бичсэн, толь «API key»</td>
+<td>Эхийг засахад <code>check_translations.py</code> монгол хуудсыг
+<strong>outdated</strong> гэж барьж exit 1 өгсөн. Орчуулгыг шинэчлэхэд
+exit 0</td>
+</tr>
+<tr class="odd">
+<td>Толинд байхгүй үг</td>
+<td>server action, web client, browser, database, AI service, starter
+code</td>
+<td>Толинд 31–36 дугаараар draft төлөвтэй нэмсэн</td>
+</tr>
+<tr class="even">
+<td>Хэлбэр</td>
+<td>«Программчлал», скриптээр үүссэн хүснэгтийн мөр нийлсэн</td>
+<td>Repo-ийн бичлэгтэй нийцүүлж, хүснэгтийг зассан</td>
+</tr>
+</tbody>
+</table>
+<p><strong>DeepL, GPT-4 ашиглаагүй.</strong> Цорын ганц хэрэгсэл нь
+Claude байсан тул «хоёр хэрэгслийн гаралтыг харьцуулах» алхам
+хийгдээгүй. Энэ хязгаарыг бүртгэлд шударгаар бичсэн.</p>
+<h3 id="5-ai-тусгал-task-4">5. AI тусгал (Task 4)</h3>
+<p><strong>Юуг сайн хийсэн бэ?</strong> Хоёр хэлний хуудсыг ижил
+бүтэцтэй гаргасан: гарчиг, хүснэгт, жагсаалт, холбоосын зам хэвээр
+үлдсэн. <code>askTutor</code>, <code>ANTHROPIC_API_KEY</code> зэрэг
+кодын бичвэр орчуулагдаагүй. Гурван хуудсыг хэдхэн минутад гаргасан.</p>
+<p><strong>Ямар алдаа олж зассан бэ?</strong> Хамгийн аюултай нь
+<strong>утгын алдаа</strong>: өгүүлбэр уншигдахуйц, дүрмийн хувьд зөв
+байсан тул нүдээр гүйлгэхэд анзаарагдахгүй байв. Скрипт файл дутуу,
+хоцорсон, англиар үлдсэн нэр томьёог барьдаг ч <strong>утга ба зөв
+бичгийг барьдаггүй</strong>. Ийм алдааг зөвхөн хүн эх ба орчуулгыг
+зэрэгцүүлж уншиж олсон.</p>
+<p><strong>Юуг хэзээ ч AI-д даатгахгүй вэ?</strong></p>
+<ul>
+<li>Нэр томьёоны шийдвэр (translate / transliterate / keep): баг
+гаргана, AI зөвхөн санал болгоно</li>
+<li>approved түвшин: монгол хэлтэй шалгагч гарын үсэг зурна. Модел
+өөрийнхөө орчуулгыг батлахгүй</li>
+<li>API түлхүүртэй холбоотой тохиргооны заавар: алдаатай орчуулга
+түлхүүр алдах эрсдэлтэй</li>
+<li>Архитектурын үнэн зөв байдал: диаграм, ADR-ийн утгыг эх кодтой хүн
+тулгана</li>
+</ul>
+<h2 id="ойлголтууд">Ойлголтууд</h2>
+<ul>
+<li><strong>Termbase:</strong> нэр томьёоны хос ба шийдвэрийг хадгалдаг
+CSV. DeepL, AI prompt-д шууд оруулна.</li>
+<li><strong>Outdated:</strong> эх хуудас өөрчлөгдсөний дараа орчуулга
+шинэчлэгдээгүй төлөв.</li>
+<li><strong>Тийн ялгал:</strong> монгол нэрийн нөхцөл залгавар (-ыг,
+-аас, -д). AI-ийн хамгийн түгээмэл алдааны нэг.</li>
+</ul>
+<h2 id="үлдсэн-ажил">Үлдсэн ажил</h2>
+<ul>
+<li>Зохиогч биш гишүүн <code>mn/getting-started.md</code>-ийг уншиж
+батлах → <strong>approved</strong></li>
+<li>Draft төлөвтэй 15 нэр томьёог (анхны 9 ба 31–36) MR дээр батлах</li>
+<li>Бичлэг 7-ийн засваруудыг багийн гишүүн эхтэй нь харьцуулж
+батлах</li>
+<li>M10: Week 15-д сайт, хэл солих холбоос, толийг шууд үзүүлэх</li>
+</ul>
+<h2 id="багшид-тайлбарлахдаа">Багшид тайлбарлахдаа</h2>
+<blockquote>
+<p>Автомат шалгалт файл дутуу, хоцорсон эсэхийг барьдаг. Харин «Хоёр
+бүлэг англи хэлээр байна» гэсэн утгын алдааг барьж чадаагүй, учир нь
+өгүүлбэр дүрмийн хувьд зөв байсан. Тиймээс approved түвшнийг зөвхөн хүн
+өгнө. Мөн англи эхийн «AI key» алдааг засахад скрипт монгол хуудсыг
+outdated гэж барьсан нь CI ажиллаж байгаагийн нотолгоо.</p>
+</blockquote>
+</div></div><div class="box"><div class="box-h"><span class="fname"><span class="ft ft-pdf">PDF</span>W14_Munkh-Orgil.pdf · 8 хуудас</span><span class="acts"><a class="btn" href="files/W14_Munkh-Orgil.pdf" download>Татах</a></span></div><div class="box-b markdown-body"><details><summary><b>Тайланг хуудсаар нь үзэх</b></summary><div class="pdfp"><img loading="lazy" src="../../assets/media/r-w14/p-1.jpg" alt="Тайлан, хуудас 1"><img loading="lazy" src="../../assets/media/r-w14/p-2.jpg" alt="Тайлан, хуудас 2"><img loading="lazy" src="../../assets/media/r-w14/p-3.jpg" alt="Тайлан, хуудас 3"><img loading="lazy" src="../../assets/media/r-w14/p-4.jpg" alt="Тайлан, хуудас 4"><img loading="lazy" src="../../assets/media/r-w14/p-5.jpg" alt="Тайлан, хуудас 5"><img loading="lazy" src="../../assets/media/r-w14/p-6.jpg" alt="Тайлан, хуудас 6"><img loading="lazy" src="../../assets/media/r-w14/p-7.jpg" alt="Тайлан, хуудас 7"><img loading="lazy" src="../../assets/media/r-w14/p-8.jpg" alt="Тайлан, хуудас 8"></div></details></div></div><nav class="pnav"><a class="pn prev" href="../w13/index.html"><small>← Өмнөх</small>Week 13 · RAG аудит ба арчилгаа</a><a class="pn next" href="../../project/index.html"><small>Дараах →</small>Төслүүд</a></nav></main></div></body></html>

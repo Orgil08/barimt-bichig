@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 5 · OpenAPI ба кодын жишээ · Хийсэн ажил · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><b>ICSI438</b><span class="sep">/</span>Программ хангамжийн баримт бичиг</a><span class="sp"></span><span class="who-h">С.Мөнх-Оргил · 23B1NUM0124</span></header>
+<div class="wrap"><nav class="side"><a class="t-item" href="../../index.html"><span>Нүүр</span></a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../w1/index.html"><span class="num">W1</span><span>Баримтжуулгын төрөл ба Persona</span></a><a class="t-item" href="../w2/index.html"><span class="num">W2</span><span>SRS загвар ба Traceability</span></a><a class="t-item" href="../w3/index.html"><span class="num">W3</span><span>SRS: Corg.ly API</span></a><a class="t-item" href="../w4/index.html"><span class="num">W4</span><span>arc42, C4, ADR</span></a><a class="t-item on" href="index.html"><span class="num">W5</span><span>OpenAPI ба кодын жишээ</span></a><a class="t-item" href="../w6/index.html"><span class="num">W6</span><span>GitLab ба кодын баримтжуулалт</span></a><a class="t-item" href="../w7/index.html"><span class="num">W7</span><span>Заавар, лавлах, microcopy</span></a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="num">W9</span><span>Mini-Sprint: ADR, DoD, Retro</span></a><a class="t-item" href="../../team/w10/index.html"><span class="num">W10</span><span>M8 диаграмын багц</span></a><a class="t-item" href="../../team/w11/index.html"><span class="num">W11</span><span>AI туршилт</span></a><a class="t-item" href="../../team/w12/index.html"><span class="num">W12</span><span>M9 Docs-as-Code</span></a><a class="t-item" href="../../team/w13/index.html"><span class="num">W13</span><span>RAG аудит ба арчилгаа</span></a><a class="t-item" href="../../team/w14/index.html"><span class="num">W14</span><span>Хоёр хэл (EN/MN), толь v1</span></a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span>Төслүүд</span></a><div class="t-sec hand">Эх материал</div><a class="t-item" href="../../handouts/index.html"><span>Багшийн даалгаврын бичгүүд</span></a></nav><main><div class="crumbs"><a href="../../index.html">Нүүр</a> <span class="cs">›</span> <a href="index.html">Week 5 · OpenAPI ба кодын жишээ</a></div><h1 class="ptitle"><span class="tag lab">Лаб</span>Week 5 · OpenAPI ба кодын жишээ</h1><div class="tabs"><a class="" href="index.html">Даалгавар</a><a class="on" href="work.html">Хийсэн ажил</a></div><div class="box"><table class="list"><tr><td><a href="files/W05_Munkh-Orgil.pdf" download><span class="ft ft-pdf">PDF</span>W05_Munkh-Orgil.pdf</a></td><td class="muted">лабын тайлан (бүтэн)</td></tr><tr><td><a href="files/W05-REPORT.md" download><span class="ft ft-md">MD</span>W05-REPORT.md</a></td><td class="muted">товч тайлан</td></tr><tr><td><a href="files/W05-EVIDENCE.csv" download><span class="ft ft-file">CSV</span>W05-EVIDENCE.csv</a></td><td class="muted">нотолгооны хүснэгт</td></tr></table></div><div class="box"><div class="box-b markdown-body"><h2 id="товч-дүгнэлт">Товч дүгнэлт</h2>
+<p>Corg.ly Pet Care API-д <strong>OpenAPI 3.0.3</strong> тодорхойлолт
+бичиж, гурван Python кодын жишээг Bhatti-ийн 5 зарчмаар аудит хийсэн.
+Swagger UI ба Redoc-ийн тохиргоо, 100 үгтэй шийдвэрийн тайлан
+бэлтгэсэн.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Үзүүлэлт</th>
+<th>Үр дүн</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Endpoint</td>
+<td><strong>5</strong> (бүгд Bearer JWT, бүгд 4xx/5xx хариутай)</td>
+</tr>
+<tr class="even">
+<td>Дахин ашиглах schema</td>
+<td><strong>10</strong></td>
+</tr>
+<tr class="odd">
+<td>YAML шалгалт</td>
+<td>PyYAML-аар задлахад алдаагүй</td>
+</tr>
+<tr class="even">
+<td>Кодын аудит</td>
+<td>Дундаж <strong>98.7%</strong> (DoD-ийн босго ≥ 4.0/5)</td>
+</tr>
+<tr class="odd">
+<td>Шийдвэрийн тайлан</td>
+<td>Яг 100 үг</td>
+</tr>
+</tbody>
+</table>
+<h2 id="даалгаврын-шаардлага-ба-гүйцэтгэл">Даалгаврын шаардлага ба
+гүйцэтгэл</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Шаардлага (handout)</th>
+<th>Юу хийсэн</th>
+<th>Төлөв</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>US-5.1 · OpenAPI 3.0.3, ≥5 endpoint, security, components</td>
+<td>5 path, Bearer JWT, 10 schema. Endpoint бүрт request/response
+жишээ</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td>US-5.1 · Redocly lint алдаагүй</td>
+<td>Команд бэлэн. CLI таталт timeout болсон</td>
+<td>Хүлээгдэж байна</td>
+</tr>
+<tr class="odd">
+<td>US-5.2 · 5 зарчмаар аудит, foo/bar-гүй, бодит payload</td>
+<td>3 жишээ, mock сервер дээр ажиллуулсан бодит гаралт</td>
+<td>PASS · 98.7%</td>
+</tr>
+<tr class="even">
+<td>US-5.3 · Swagger UI + Redoc нийтийн URL</td>
+<td>Docker ба Redoc build команд бэлэн</td>
+<td>Public host байхгүй</td>
+</tr>
+<tr class="odd">
+<td>US-5.4 · 100 үгтэй тайлан</td>
+<td>Бэлэн</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td>UE-5 · upload-photo, translate-bark, webhooks/subscribe Python
+жишээ</td>
+<td>Гурвуулаа</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2 id="дэлгэрэнгүй">Дэлгэрэнгүй</h2>
+<h3 id="1-таван-endpoint">1. Таван endpoint</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Endpoint</th>
+<th>Зориулалт</th>
+<th>Хариу код</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST /v1/pets/register</code></td>
+<td>Шинэ тэжээвэр амьтан бүртгэх</td>
+<td>201, 400, 401, 500</td>
+</tr>
+<tr class="even">
+<td><code>POST /v1/pets/upload-photo</code></td>
+<td>Зургийг multipart/form-data-аар илгээх</td>
+<td>200, 400, 401, 500</td>
+</tr>
+<tr class="odd">
+<td><code>POST /v1/audio/translate-bark</code></td>
+<td>Хуцалтын аудиог утга руу хөрвүүлэх</td>
+<td>200, 400, 401, 500</td>
+</tr>
+<tr class="even">
+<td><code>POST /v1/webhooks/subscribe</code></td>
+<td>Pet activity webhook бүртгэх</td>
+<td>201, 400, 401, 500</td>
+</tr>
+<tr class="odd">
+<td><code>POST /v1/pets/activity-query</code></td>
+<td>Огнооны мужаар activity event хайх</td>
+<td>200, 400, 401, 500</td>
+</tr>
+</tbody>
+</table>
+<p>Бүртгэл ба webhook <strong>201 Created</strong> буцаана, учир нь шинэ
+бичлэг үүсдэг. Бусад нь <strong>200</strong>.</p>
+<h3 id="2-кодын-аудит-bhatti-ийн-5-зарчим">2. Кодын аудит: Bhatti-ийн 5
+зарчим</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Жишээ</th>
+<th>Нийт оноо</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Зураг upload</td>
+<td>96%</td>
+</tr>
+<tr class="even">
+<td>Bark орчуулга</td>
+<td>100%</td>
+</tr>
+<tr class="odd">
+<td>Webhook бүртгэл</td>
+<td>100%</td>
+</tr>
+<tr class="even">
+<td><strong>Дундаж</strong></td>
+<td><strong>98.7%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Аудитын дараа хийсэн засварууд:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Зарчим</th>
+<th>Юу хийсэн</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Explained</td>
+<td>Кодын өмнө юу хийдгийг 1–2 өгүүлбэрээр тайлбарласан</td>
+</tr>
+<tr class="even">
+<td>Concise</td>
+<td>Илүүдэл boilerplate хассан</td>
+</tr>
+<tr class="odd">
+<td>Clear</td>
+<td><code>photo_file</code>, <code>REQUEST_ID</code>,
+<code>AUTH_TOKEN</code> гэх мэт ойлгомжтой нэр</td>
+</tr>
+<tr class="even">
+<td>Usable</td>
+<td>foo/bar-ын оронд <code>corgi_98231</code>,
+<code>samples/einstein.jpg</code>,
+<code>https://hooks.corg.ly/v1/pet-events</code></td>
+</tr>
+<tr class="odd">
+<td>Trustworthy</td>
+<td><code>localhost:8000</code> дээрх mock серверт ажиллуулж,
+<strong>бодит буцсан JSON</strong>-ийг хавсаргасан</td>
+</tr>
+</tbody>
+</table>
+<p>Жишээ нь зураг upload-ийн бодит гаралт:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;pet_id&quot;</span><span class="fu">:</span> <span class="st">&quot;corgi_98231&quot;</span><span class="fu">,</span> <span class="dt">&quot;photo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://media.corg.ly/photos/einstein.jpg&quot;</span><span class="fu">,</span> <span class="dt">&quot;status&quot;</span><span class="fu">:</span> <span class="st">&quot;uploaded&quot;</span><span class="fu">}</span></span></code></pre></div>
+<p>Token-ийг кодонд бичихгүй, орчны хувьсагчаас
+(<code>CORGLY_TOKEN</code>) уншина.</p>
+<h3 id="3-swagger-ui-эсвэл-redoc">3. Swagger UI эсвэл Redoc?</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> @redocly/cli build-docs docs/openapi/openapi.yaml <span class="at">-o</span> public/index.html</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-p</span> 8080:8080 <span class="at">-e</span> SWAGGER_JSON=/spec/openapi.yaml <span class="at">-v</span> <span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span>/docs/openapi:/spec swaggerapi/swagger-ui</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>Хэрэгсэл</th>
+<th>Хэнд</th>
+<th>Давуу тал</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Swagger UI</td>
+<td>Хөгжүүлэгч, тестер</td>
+<td>Try-It-Out: хүсэлт илгээж, нэвтрэлт, хариуг шууд шалгана</td>
+</tr>
+<tr class="even">
+<td>Redoc</td>
+<td>Хэрэглэгч, багш, stakeholder</td>
+<td>Урт спецификацыг унших, хайхад цэгцтэй</td>
+</tr>
+<tr class="odd">
+<td><strong>Шийдвэр</strong></td>
+<td><strong>Хоёуланг нь</strong></td>
+<td>Сул тал: хоёр build, hosting-ийг зэрэг арчлах</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-эргэцүүлэл">4. Эргэцүүлэл</h3>
+<ul>
+<li><strong>Хамгийн их сорилт (Bhatti p.94, Trustworthy):</strong>
+«жишээгээ бичээд дараа нь шалгах» биш, <strong>жишээ код өөрөө шалгалтын
+нэг хэсэг</strong> байх ёстой.</li>
+<li><strong>Онол ба практикийн зөрүү:</strong> YAML, жишээ, mock
+шалгалтыг локалд бүрэн хийж болно. Харин нийтийн URL-д hosting, DNS,
+CI/CD, secret, эрх зэрэг баримтын загварт харагддаггүй ажил гардаг.</li>
+</ul>
+<h2 id="ойлголтууд">Ойлголтууд</h2>
+<ul>
+<li><strong>OpenAPI:</strong> API-ийн гэрээг машинд уншигдах YAML-аар
+бичдэг стандарт. Нэг файлаас Swagger UI, Redoc, клиент код үүснэ.</li>
+<li><strong>multipart/form-data:</strong> файл ба талбарыг нэг хүсэлтэд
+илгээх хэлбэр. JSON файл дамжуулахад тохиромжгүй.</li>
+<li><strong>Mock сервер:</strong> тодорхойлолтод тохирсон тогтмол хариу
+буцаадаг туршилтын сервер.</li>
+</ul>
+<h2 id="шударга-тэмдэглэл-ба-үлдсэн-ажил">Шударга тэмдэглэл ба үлдсэн
+ажил</h2>
+<ul>
+<li><code>redocly lint</code>-ийг дахин ажиллуулж алдаагүй гэдгийг
+нотлох</li>
+<li>Swagger UI ба Redoc-ийг GitLab/GitHub Pages дээр нийтлэх</li>
+<li>Жишээнүүдийг mock сервер дээр шалгасан. Энэ нь бодит Corg.ly
+production биш</li>
+<li>Chinchilla Ch.6 p.79-ийн агуулга эх сурвалжид өгөгдөөгүй тул зохиож
+бичээгүй</li>
+</ul>
+<h2 id="багшид-тайлбарлахдаа">Багшид тайлбарлахдаа</h2>
+<blockquote>
+<p>Зураг илгээхийг жишээ болгоё. Хөгжүүлэгч зөв хаягийг мэдсэн ч файлаа
+ямар хэлбэрээр илгээхээ мэдэх ёстой. OpenAPI-д энэ хэлбэр, шаардлагатай
+талбар, амжилттай болон алдаатай хариуг нэг дор бичсэн. Кодын жишээг
+mock сервер дээр ажиллуулж, буцсан JSON-ийг яг байгаагаар нь
+хавсаргасан.</p>
+</blockquote>
+</div></div><div class="box"><div class="box-h"><span class="fname"><span class="ft ft-pdf">PDF</span>W05_Munkh-Orgil.pdf · 12 хуудас</span><span class="acts"><a class="btn" href="files/W05_Munkh-Orgil.pdf" download>Татах</a></span></div><div class="box-b markdown-body"><details><summary><b>Тайланг хуудсаар нь үзэх</b></summary><div class="pdfp"><img loading="lazy" src="../../assets/media/r-w05/p-01.jpg" alt="Тайлан, хуудас 1"><img loading="lazy" src="../../assets/media/r-w05/p-02.jpg" alt="Тайлан, хуудас 2"><img loading="lazy" src="../../assets/media/r-w05/p-03.jpg" alt="Тайлан, хуудас 3"><img loading="lazy" src="../../assets/media/r-w05/p-04.jpg" alt="Тайлан, хуудас 4"><img loading="lazy" src="../../assets/media/r-w05/p-05.jpg" alt="Тайлан, хуудас 5"><img loading="lazy" src="../../assets/media/r-w05/p-06.jpg" alt="Тайлан, хуудас 6"><img loading="lazy" src="../../assets/media/r-w05/p-07.jpg" alt="Тайлан, хуудас 7"><img loading="lazy" src="../../assets/media/r-w05/p-08.jpg" alt="Тайлан, хуудас 8"><img loading="lazy" src="../../assets/media/r-w05/p-09.jpg" alt="Тайлан, хуудас 9"><img loading="lazy" src="../../assets/media/r-w05/p-10.jpg" alt="Тайлан, хуудас 10"><img loading="lazy" src="../../assets/media/r-w05/p-11.jpg" alt="Тайлан, хуудас 11"><img loading="lazy" src="../../assets/media/r-w05/p-12.jpg" alt="Тайлан, хуудас 12"></div></details></div></div><nav class="pnav"><a class="pn prev" href="../w4/index.html"><small>← Өмнөх</small>Week 4 · arc42, C4, ADR</a><a class="pn next" href="../w6/index.html"><small>Дараах →</small>Week 6 · GitLab ба кодын баримтжуулалт</a></nav></main></div></body></html>
